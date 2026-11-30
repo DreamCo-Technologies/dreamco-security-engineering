@@ -3,7 +3,7 @@
   "contract_status": "specification_only",
   "repository": "DreamCo-Technologies/dreamco-security-engineering",
   "coordinator": "DreamCo-Technologies/Dreamcobots",
-  "capability_id": "security.secret_safe_validation",
+  "capability_id": "security.python.secret_redaction",
   "discovery": {
     "mode": "read_only_manifest",
     "code_execution_during_discovery": false
