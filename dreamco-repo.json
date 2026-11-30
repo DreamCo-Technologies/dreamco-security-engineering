@@ -1,13 +1,33 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "repository": "DreamCo-Technologies/dreamco-security-engineering",
-  "capability_domain": "Defensive security policy checks and secret-safe logging",
+  "capability_domain": "Cybersecurity engineering; static analysis; SBOM; software supply-chain security.",
   "implementation_language": "python",
   "version": "0.1.0",
   "status": "foundation",
+  "readiness": "review_pending",
+  "entrypoint": "src/dreamco_security/policy.py",
+  "capability_ids": [
+    "security.python.secret_redaction"
+  ],
+  "planned_scope": "Cybersecurity engineering; static analysis; SBOM; software supply-chain security.",
+  "implemented_capabilities": [
+    "Secret-safe log redaction",
+    "HTTPS URL policy"
+  ],
   "buddy_integration": {
-    "discovery": "read-only manifest discovery",
-    "credentials": "none for local CI",
-    "execution_mode": "explicit opt-in; no production writes or autonomous actions"
+    "discovery": "read-only manifest discovery; do not execute repository code during discovery",
+    "credentials": "none required for local tests",
+    "execution_mode": "explicit opt-in; no autonomous hardware, cloud deployment, or production writes"
+  },
+  "validation": {
+    "pull_request_ci": true,
+    "unit_tests": true,
+    "security_posture": "least-privilege GitHub Actions token; no secrets in CI",
+    "promotion_requires": [
+      "passing CI",
+      "domain owner review",
+      "approved immutable commit SHA"
+    ]
   }
 }
