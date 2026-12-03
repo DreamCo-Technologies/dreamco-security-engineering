@@ -1,0 +1,56 @@
+{
+  "schema": "dreamco.specialist_capability_manifest.v1",
+  "manifest_version": "1.0.0",
+  "repository": "DreamCo-Technologies/dreamco-security-engineering",
+  "name": "dreamco-security-engineering",
+  "capability_id": "dreamco.security_engineering",
+  "domain": "security",
+  "summary": "Basic regex-based secret redaction and HTTPS URL policy checks; not a comprehensive secret scanner, authorization engine, or security certification.",
+  "status": "implemented",
+  "implementation_status": "implemented_unverified",
+  "integration": {
+    "orchestrator": "DreamCo-Technologies/Dreamcobots",
+    "orchestrator_component": "Buddy OS / CommandCore",
+    "orchestration_owner": "Dreamcobots",
+    "local_orchestration": false,
+    "routing_contract": "dreamco.specialist_task.v1",
+    "result_contract": "dreamco.specialist_result.v1",
+    "contract_status": "pending",
+    "entrypoints": [
+      "src/dreamco_security/policy.py"
+    ],
+    "supported_operations": [
+      "secret_safe_log_redaction",
+      "https_url_policy"
+    ]
+  },
+  "capabilities": [
+    {
+      "id": "dreamco.security_engineering",
+      "description": "Secret-safe log redaction; HTTPS URL policy",
+      "status": "implemented",
+      "evidence_refs": [
+        "src/dreamco_security/policy.py",
+        "tests/test_audit.py",
+        "tests/test_policy.py"
+      ]
+    }
+  ],
+  "security": {
+    "data_classification": "unclassified_until_review",
+    "policy_check_required": true,
+    "secrets": "never_commit_or_return_to_orchestrator",
+    "external_side_effects": "disabled_until_explicit_approval",
+    "paid_execution": "disabled_without_per_request_approval"
+  },
+  "verification": {
+    "runtime_verified": false,
+    "tests": [
+      "tests/test_audit.py",
+      "tests/test_policy.py"
+    ],
+    "benchmarks": [],
+    "last_verified_commit": null
+  },
+  "notes": "Local regex-based redaction and HTTPS predicate code with unit tests is present in the implementation PR. This does not replace comprehensive secret scanning, authentication/authorization, vulnerability analysis, or production security certification; central Buddy dispatch remains pending."
+}

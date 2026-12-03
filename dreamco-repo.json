@@ -8,7 +8,7 @@
   "readiness": "review_pending",
   "entrypoint": "src/dreamco_security/policy.py",
   "capability_ids": [
-    "security.python.secret_redaction"
+    "dreamco.security_engineering"
   ],
   "planned_scope": "Cybersecurity engineering; static analysis; SBOM; software supply-chain security.",
   "implemented_capabilities": [
