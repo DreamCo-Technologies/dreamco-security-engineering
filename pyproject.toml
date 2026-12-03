@@ -1,0 +1,10 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "dreamco-security-engineering"
+version = "0.1.0"
+description = "Defensive secret scanning and source-file evidence inventory."
+requires-python = ">=3.11"
+[tool.setuptools.packages.find]
+where = ["src"]
