@@ -16,3 +16,10 @@ python -m dreamco_security_engineering.cli inventory .
 ```
 
 Findings fail the CI scan. Never paste secrets into issues, test output, or generated evidence.
+
+
+## AST security audit and redaction
+
+The local AST audit flags dynamic code execution, process-execution calls for review, unsafe deserialization, disabled TLS verification, and Python parse failures. Findings contain only rule IDs, relative paths, line numbers, and severity; they do not include source values. Build, dependency, and cache folders are excluded, symlinks are not followed, and source size is bounded.
+
+The policy helpers redact common secret formats and perform syntax-level HTTPS checks that reject embedded credentials and obvious local/private IP targets. They do not resolve DNS, access the network, prove a destination is safe, or replace a full SSRF control at the network boundary.

@@ -5,9 +5,9 @@
   "name": "dreamco-security-engineering",
   "capability_id": "dreamco.security_engineering",
   "domain": "security",
-  "summary": "Security engineering, threat analysis, hardening, and security verification.",
-  "status": "catalogued",
-  "implementation_status": "not_verified",
+  "summary": "Defensive secret-pattern scanning, SHA-256 source inventory, Python AST security audit, secret redaction, and syntax-level HTTPS/SSRF URL policy checks.",
+  "status": "implemented",
+  "implementation_status": "implemented_unverified",
   "integration": {
     "orchestrator": "DreamCo-Technologies/Dreamcobots",
     "orchestrator_component": "Buddy OS / CommandCore",
@@ -16,14 +16,26 @@
     "routing_contract": "dreamco.specialist_task.v1",
     "result_contract": "dreamco.specialist_result.v1",
     "contract_status": "pending",
-    "entrypoints": [],
-    "supported_operations": []
+    "entrypoints": [
+      "dreamco_security_engineering.scan_tree",
+      "dreamco_security_engineering.audit_python_sources",
+      "dreamco_security_engineering.build_file_inventory",
+      "dreamco_security_engineering.redact_secrets",
+      "dreamco_security_engineering.require_https"
+    ],
+    "supported_operations": [
+      "secret_pattern_scan",
+      "source_file_sha256_inventory",
+      "python_ast_static_audit",
+      "secret_redaction",
+      "https_and_local_address_url_policy"
+    ]
   },
   "capabilities": [
     {
       "id": "dreamco.security_engineering",
-      "description": "Security engineering, threat analysis, hardening, and security verification.",
-      "status": "catalogued",
+      "description": "Defensive source scanning, AST audit, redaction and URL policy helpers; no exploit execution or remote scanning.",
+      "status": "implemented",
       "evidence_refs": []
     }
   ],
@@ -40,5 +52,5 @@
     "benchmarks": [],
     "last_verified_commit": null
   },
-  "notes": "Manifest-only federation scaffold. This file does not claim that executable code, provider adapters, runtime endpoints, tests, or production capability are present. Buddy remains the sole orchestrator; implementation and contract tests must be added before routing."
+  "notes": "Local-only defensive scanners and policy helpers are implemented. Runtime verification remains false. Findings are static indicators requiring human review, not proof of exploitability or absence of vulnerabilities. URL checks do not resolve DNS and do not establish network reachability; no remote scanning, exploit execution, or deployment is enabled."
 }
